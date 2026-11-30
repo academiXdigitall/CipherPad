@@ -4,24 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CipherPad — Personal Encrypted Vault</title>
-
-  <!-- Browser Tab / URL Bar SVG Favicon (Sleek Slate & Indigo Shield-Padlock Cipher Emblem) -->
+  <!-- Favicon & PWA Meta -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='100%25' stop-color='%231E293B'/%3E%3C/linearGradient%3E%3ClinearGradient id='acc' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M32 11L49 18.5V31.5C49 42.6 41.7 52.1 32 55C22.3 52.1 15 42.6 15 31.5V18.5L32 11Z' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-opacity='0.45'/%3E%3Crect x='23' y='30' width='18' height='14' rx='3.5' fill='url(%23acc)'/%3E%3Cpath d='M26.5 30V25.5C26.5 22.46 28.96 20 32 20C35.04 20 37.5 22.46 37.5 25.5V30' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='36' r='1.8' fill='%23FFFFFF'/%3E%3Cpath d='M32 37.5V40' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
-
-  <!-- Apple & PWA Standalone Web App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="CipherPad" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F8FAFC" />
   <meta name="description" content="CipherPad — Private, locally encrypted personal vault for notes, passwords, and photos." />
-
-  <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -49,69 +42,26 @@
       }
     };
   </script>
-
   <style>
-    /* Safe-area utilities & smooth scrollbars */
-    :root {
-      --sat: env(safe-area-inset-top, 0px);
-      --sab: env(safe-area-inset-bottom, 0px);
-    }
-    body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
-    }
+    :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+    body { background-color: #F8FAFC; color: #0F172A; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
     .pt-safe { padding-top: var(--sat); }
     .pb-safe { padding-bottom: calc(var(--sab) + 0.5rem); }
-
-    /* Minimal custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-
-    /* Subtle shake animation for wrong PIN */
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-    .animate-shake {
-      animation: shake 0.35s ease-in-out;
-    }
-
-    /* Smooth fade-in */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="bg-canvas text-ink antialiased selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
 
-  <!-- =========================================================
-       TOAST NOTIFICATION CONTAINER
-  ========================================================== -->
+  <!-- Toast Notifications & Custom Confirm Dialog -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-[100] flex flex-col gap-2 pointer-events-none pt-safe"></div>
 
-  <!-- =========================================================
-       CUSTOM CONFIRMATION DIALOG (Replaces native confirm/alert)
-  ========================================================== -->
   <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
     <div class="bg-surface border border-borderSubtle rounded-2xl shadow-modal max-w-sm w-full p-6 animate-fade-in">
       <div class="flex items-start gap-3">
@@ -130,12 +80,9 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       1. MASTER PIN LOCK / SETUP SCREEN
-  ========================================================== -->
+  <!-- Lock Screen & PIN / Passphrase Setup -->
   <section id="lock-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 bg-canvas">
     <div class="w-full max-w-md bg-surface border border-borderSubtle rounded-3xl shadow-card p-6 sm:p-8 transition-all">
-      <!-- CipherPad Brand Emblem -->
       <div class="flex flex-col items-center text-center">
         <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-subtle mb-4">
           <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -150,7 +97,6 @@
         <p id="lock-subtitle" class="text-sm text-inkMuted mt-1 max-w-xs">Enter your Master PIN or passphrase to decrypt your local vault.</p>
       </div>
 
-      <!-- Mode Switcher: Numeric PIN vs Passphrase -->
       <div class="mt-6 flex justify-center">
         <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-medium">
           <button type="button" id="mode-pin-btn" class="px-3 py-1.5 rounded-lg bg-white text-ink shadow-subtle transition">4–6 Digit PIN</button>
@@ -158,15 +104,9 @@
         </div>
       </div>
 
-      <!-- PIN Keypad Interface -->
       <div id="pin-pad-container" class="mt-6">
-        <!-- PIN Dots Indicator -->
-        <div id="pin-dots" class="flex items-center justify-center gap-3 h-10 mb-2">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="pin-dots" class="flex items-center justify-center gap-3 h-10 mb-2"></div>
         <p id="pin-hint" class="text-center text-xs text-inkMuted mb-5 h-4">Enter 4 to 6 digits</p>
-
-        <!-- Tactile Numeric Grid -->
         <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto select-none">
           <button type="button" data-digit="1" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 active:scale-95 border border-borderSubtle text-lg font-semibold text-ink transition">1</button>
           <button type="button" data-digit="2" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 active:scale-95 border border-borderSubtle text-lg font-semibold text-ink transition">2</button>
@@ -181,13 +121,10 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75L14.25 12m0 0l2.25 2.25M14.25 12l2.25-2.25M14.25 12L12 14.25m-2.58 4.92l-6.375-6.375a1.125 1.125 0 010-1.59L9.42 4.83c.211-.211.498-.33.796-.33H19.5a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-9.284c-.298 0-.585-.119-.796-.33z"/></svg>
           </button>
           <button type="button" data-digit="0" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 active:scale-95 border border-borderSubtle text-lg font-semibold text-ink transition">0</button>
-          <button type="button" id="pin-submit-btn" class="h-14 rounded-2xl bg-accent hover:bg-accentHover active:scale-95 text-white font-medium text-sm flex items-center justify-center shadow-subtle transition">
-            Unlock
-          </button>
+          <button type="button" id="pin-submit-btn" class="h-14 rounded-2xl bg-accent hover:bg-accentHover active:scale-95 text-white font-medium text-sm flex items-center justify-center shadow-subtle transition">Unlock</button>
         </div>
       </div>
 
-      <!-- Passphrase Form Interface -->
       <form id="passphrase-form" class="mt-6 hidden space-y-4">
         <div>
           <label for="passphrase-input" class="block text-xs font-medium text-inkMuted mb-1.5">Master Passphrase</label>
@@ -202,12 +139,9 @@
           <label for="passphrase-confirm-input" class="block text-xs font-medium text-inkMuted mb-1.5">Confirm Passphrase</label>
           <input id="passphrase-confirm-input" type="password" autocomplete="new-password" placeholder="Re-enter passphrase..." class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-sm transition" />
         </div>
-        <button type="submit" id="passphrase-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-accent hover:bg-accentHover text-white font-medium text-sm shadow-subtle transition">
-          Unlock CipherPad
-        </button>
+        <button type="submit" id="passphrase-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-accent hover:bg-accentHover text-white font-medium text-sm shadow-subtle transition">Unlock CipherPad</button>
       </form>
 
-      <!-- Footer Encryption Badge & Reset/Restore Option -->
       <div class="mt-7 pt-5 border-t border-borderSubtle flex flex-col items-center gap-3 text-center">
         <div class="inline-flex items-center gap-1.5 text-xs text-inkMuted">
           <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
@@ -221,9 +155,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       1B. INITIAL SETUP RECOVERY KEY ONBOARDING MODAL
-  ========================================================== -->
+  <!-- 24-Character Recovery Key Onboarding Modal -->
   <section id="recovery-setup-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-900/50 backdrop-blur-[3px] p-4 overflow-y-auto">
     <div class="bg-surface border border-borderSubtle rounded-3xl shadow-modal max-w-md w-full p-6 sm:p-8 animate-fade-in my-auto">
       <div class="flex flex-col items-center text-center">
@@ -237,7 +169,6 @@
         </p>
       </div>
 
-      <!-- Recovery Key Display Box -->
       <div class="mt-5 p-4 rounded-2xl bg-slate-900 text-white border border-slate-800">
         <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
           <span>24-Character Recovery Key</span>
@@ -258,7 +189,6 @@
         </div>
       </div>
 
-      <!-- Mandatory Confirmation Checkbox -->
       <label class="mt-5 flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-borderSubtle cursor-pointer select-none">
         <input id="setup-recovery-confirm-chk" type="checkbox" class="mt-0.5 rounded text-accent focus:ring-accent" />
         <span class="text-xs text-ink leading-relaxed">
@@ -272,14 +202,9 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       2. MAIN APPLICATION SHELL (Hidden until unlocked)
-  ========================================================== -->
+  <!-- Main Unlocked Vault Workspace (Notes, Passwords, Private Photos) -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row bg-canvas">
-
-    <!-- DESKTOP LEFT SIDEBAR -->
     <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-surface border-r border-borderSubtle z-30">
-      <!-- Brand Header -->
       <div class="h-16 px-6 flex items-center justify-between border-b border-borderSubtle">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-subtle">
@@ -296,7 +221,6 @@
         <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-inkMuted">Local</span>
       </div>
 
-      <!-- Primary Navigation -->
       <nav class="flex-1 px-3 py-5 space-y-1">
         <button type="button" data-tab="notes" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
           <span class="flex items-center gap-3">
@@ -323,7 +247,6 @@
         </button>
       </nav>
 
-      <!-- Sidebar Footer: Backup, Settings & Lock -->
       <div class="p-3 border-t border-borderSubtle space-y-1">
         <button type="button" id="desktop-settings-btn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkMuted hover:text-ink hover:bg-slate-100/80 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -337,13 +260,9 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT AREA -->
     <div class="flex-1 md:pl-64 flex flex-col min-h-screen">
-
-      <!-- TOP HEADER BAR -->
       <header class="sticky top-0 z-20 bg-canvas/85 backdrop-blur-md border-b border-borderSubtle pt-safe">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <!-- Mobile Brand / Section Title -->
           <div class="flex items-center gap-2.5">
             <div class="md:hidden w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-subtle">
               <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -357,7 +276,6 @@
             <h2 id="header-section-title" class="text-lg font-semibold tracking-tight text-ink">Secure Notes</h2>
           </div>
 
-          <!-- Global Search Input -->
           <div class="flex-1 max-w-md hidden sm:block">
             <div class="relative">
               <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
@@ -365,26 +283,21 @@
             </div>
           </div>
 
-          <!-- Right Action Buttons -->
           <div class="flex items-center gap-2">
-            <!-- Install PWA button (shown when browser triggers beforeinstallprompt) -->
             <button type="button" id="install-pwa-btn" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl border border-borderSubtle bg-surface hover:bg-slate-50 text-xs font-medium text-ink transition">
               <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
               <span class="hidden sm:inline">Install App</span>
             </button>
 
-            <!-- Mobile Settings Button -->
             <button type="button" id="mobile-settings-btn" aria-label="Settings & Backup" class="md:hidden p-2.5 rounded-xl border border-borderSubtle bg-surface text-inkMuted hover:text-ink transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </button>
 
-            <!-- Quick Lock Vault Button -->
             <button type="button" id="top-lock-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderSubtle bg-surface hover:bg-slate-100 text-xs font-medium text-ink shadow-subtle transition">
               <svg class="w-3.5 h-3.5 text-inkMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
               <span>Lock</span>
             </button>
 
-            <!-- Primary Contextual Add Button -->
             <button type="button" id="primary-add-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-medium shadow-subtle transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
               <span id="primary-add-label">New Note</span>
@@ -392,7 +305,6 @@
           </div>
         </div>
 
-        <!-- Mobile Search Bar -->
         <div class="sm:hidden px-4 pb-3">
           <div class="relative">
             <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
@@ -401,24 +313,11 @@
         </div>
       </header>
 
-      <!-- MAIN WORKSPACE VIEWS -->
       <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-28 md:pb-10">
-
-        <!-- =====================================================
-             TAB 1: SECURE NOTES VIEW
-        ====================================================== -->
+        <!-- Secure Notes View -->
         <section id="view-notes" class="space-y-5 animate-fade-in">
-          <!-- Tag Filter Bar -->
-          <div id="notes-tag-bar" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Notes Grid -->
-          <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Empty State -->
+          <div id="notes-tag-bar" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+          <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           <div id="notes-empty" class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-surface border border-borderSubtle rounded-3xl">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-inkMuted flex items-center justify-center mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
@@ -429,21 +328,10 @@
           </div>
         </section>
 
-        <!-- =====================================================
-             TAB 2: PASSWORDS VIEW
-        ====================================================== -->
+        <!-- Password Manager View -->
         <section id="view-passwords" class="hidden space-y-5 animate-fade-in">
-          <!-- Category Filter Bar -->
-          <div id="passwords-category-bar" class="flex items-center gap-2 overflow-x-auto pb-1">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Passwords List -->
-          <div id="passwords-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Empty State -->
+          <div id="passwords-category-bar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <div id="passwords-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           <div id="passwords-empty" class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-surface border border-borderSubtle rounded-3xl">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-inkMuted flex items-center justify-center mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
@@ -454,14 +342,9 @@
           </div>
         </section>
 
-        <!-- =====================================================
-             TAB 3: PRIVATE PHOTOS VIEW
-        ====================================================== -->
+        <!-- Private Photos Gallery View -->
         <section id="view-photos" class="hidden space-y-5 animate-fade-in">
-          <!-- Hidden File Input for Photo Upload -->
           <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
-
-          <!-- Subtle Dropzone Banner -->
           <div id="photo-dropzone" class="border border-dashed border-slate-300 hover:border-accent bg-surface rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 transition cursor-pointer">
             <div class="flex items-center gap-3.5 text-center sm:text-left">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 text-accent flex items-center justify-center shrink-0">
@@ -475,12 +358,8 @@
             <span class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-xs font-medium text-ink shrink-0 transition">Select Files</span>
           </div>
 
-          <!-- Responsive Photo Gallery Grid -->
-          <div id="photos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="photos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
-          <!-- Empty State -->
           <div id="photos-empty" class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-surface border border-borderSubtle rounded-3xl">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-inkMuted flex items-center justify-center mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
@@ -490,23 +369,19 @@
             <button type="button" onclick="document.getElementById('photo-upload-input').click()" class="mt-5 px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-medium transition">Upload Photos</button>
           </div>
         </section>
-
       </main>
     </div>
 
-    <!-- MOBILE BOTTOM TAB NAVIGATION BAR -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur-md border-t border-borderSubtle pb-safe">
       <div class="grid grid-cols-3 h-16">
         <button type="button" data-tab="notes" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
           <span>Notes</span>
         </button>
-
         <button type="button" data-tab="passwords" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
           <span>Passwords</span>
         </button>
-
         <button type="button" data-tab="photos" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
           <span>Photos</span>
@@ -515,9 +390,7 @@
     </nav>
   </div>
 
-  <!-- =========================================================
-       MODAL 1: NOTE EDITOR MODAL
-  ========================================================== -->
+  <!-- Note Editor Modal -->
   <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
     <div class="bg-surface border border-borderSubtle rounded-3xl shadow-modal max-w-2xl w-full flex flex-col max-h-[90vh] animate-fade-in">
       <div class="px-6 py-4 border-b border-borderSubtle flex items-center justify-between">
@@ -560,9 +433,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 2: PASSWORD EDITOR & GENERATOR MODAL
-  ========================================================== -->
+  <!-- Password Editor & Strong Password Generator Modal -->
   <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
     <div class="bg-surface border border-borderSubtle rounded-3xl shadow-modal max-w-lg w-full flex flex-col max-h-[90vh] animate-fade-in">
       <div class="px-6 py-4 border-b border-borderSubtle flex items-center justify-between">
@@ -574,7 +445,6 @@
 
       <form id="password-form" class="p-6 space-y-4 overflow-y-auto flex-1">
         <input type="hidden" id="pw-id-input" />
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-medium text-inkMuted mb-1">Service / App Name *</label>
@@ -614,7 +484,6 @@
             </button>
           </div>
 
-          <!-- Password Strength Bar -->
           <div class="mt-2 flex items-center gap-2">
             <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div id="pw-strength-bar" class="h-full w-0 bg-slate-300 transition-all duration-300"></div>
@@ -622,7 +491,6 @@
             <span id="pw-strength-label" class="text-[11px] font-medium text-inkMuted">Empty</span>
           </div>
 
-          <!-- Collapsible Generator Panel -->
           <div id="pw-generator-panel" class="hidden mt-3 p-3.5 rounded-2xl bg-slate-50 border border-borderSubtle space-y-3">
             <div class="flex items-center justify-between text-xs">
               <span class="font-medium text-ink">Length: <strong id="gen-length-val">18</strong></span>
@@ -658,11 +526,8 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 3: FULLSCREEN PHOTO LIGHTBOX VIEWER
-  ========================================================== -->
+  <!-- Fullscreen Photo Lightbox Viewer -->
   <div id="photo-lightbox" class="fixed inset-0 z-[70] hidden flex-col bg-slate-950/95 text-white backdrop-blur-md">
-    <!-- Lightbox Header -->
     <div class="px-4 sm:px-6 h-16 flex items-center justify-between border-b border-white/10 pt-safe">
       <div class="min-w-0">
         <h4 id="lightbox-title" class="text-sm font-medium truncate">Photo.jpg</h4>
@@ -684,15 +549,12 @@
       </div>
     </div>
 
-    <!-- Image Stage -->
     <div id="lightbox-stage" class="flex-1 overflow-auto flex items-center justify-center p-4 cursor-zoom-in">
       <img id="lightbox-img" src="" alt="Private vault item" class="max-h-full max-w-full object-contain rounded-lg transition-transform duration-200 select-none" />
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 4: BACKUP, PORTABILITY & SECURITY SETTINGS
-  ========================================================== -->
+  <!-- Backup, Recovery Key & Auto-Lock Settings Modal -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
     <div class="bg-surface border border-borderSubtle rounded-3xl shadow-modal max-w-lg w-full flex flex-col max-h-[90vh] animate-fade-in">
       <div class="px-6 py-4 border-b border-borderSubtle flex items-center justify-between">
@@ -703,7 +565,6 @@
       </div>
 
       <div class="p-6 space-y-6 overflow-y-auto">
-        <!-- Auto-Lock Timer -->
         <div class="flex items-center justify-between gap-4">
           <div>
             <p class="text-sm font-medium text-ink">Auto-Lock Inactivity Timer</p>
@@ -719,7 +580,6 @@
 
         <hr class="border-borderSubtle" />
 
-        <!-- Recovery Key Management (Verify or Rotate) -->
         <div class="space-y-3">
           <div>
             <p class="text-sm font-medium text-ink">24-Character Recovery Key</p>
@@ -734,7 +594,6 @@
 
         <hr class="border-borderSubtle" />
 
-        <!-- Encrypted Backup Export / Import -->
         <div class="space-y-3">
           <div>
             <p class="text-sm font-medium text-ink">Encrypted Vault Backup</p>
@@ -754,7 +613,6 @@
 
         <hr class="border-borderSubtle" />
 
-        <!-- PWA Installation Tip -->
         <div class="p-4 rounded-2xl bg-slate-50 border border-borderSubtle space-y-1.5">
           <p class="text-xs font-semibold text-ink">Install CipherPad as Standalone App (PWA)</p>
           <p class="text-xs text-inkMuted leading-relaxed">
@@ -764,13 +622,12 @@
 
         <hr class="border-borderSubtle" />
 
-        <!-- Danger Zone: Hardened Vault Reset -->
         <div class="p-4 rounded-2xl bg-red-50/60 border border-red-200/80 space-y-3">
           <div class="flex items-start justify-between gap-3">
             <div>
               <p class="text-xs font-semibold text-red-900">Danger Zone — Reset Vault</p>
               <p class="text-xs text-red-700/90 mt-0.5 leading-relaxed">
-                Wipes all local notes, passwords, photos, and PIN settings. Requires your Recovery Key, typed confirmation, a 5-second countdown, and automatically downloads an emergency backup first.
+                Wipes all local notes, passwords, photos, and PIN settings. Requires your latest Recovery Key, typed confirmation, a 5-second countdown, and automatically downloads an emergency backup first.
               </p>
             </div>
             <button type="button" id="settings-open-reset-btn" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-medium shadow-subtle transition shrink-0">
@@ -786,9 +643,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 5: HARDENED MULTI-STEP VAULT RESET & EMERGENCY RECOVERY
-  ========================================================== -->
+  <!-- Hardened Multi-Step Vault Reset Modal -->
   <div id="hardened-reset-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-900/50 backdrop-blur-[3px] p-4 overflow-y-auto">
     <div class="bg-surface border border-borderSubtle rounded-3xl shadow-modal max-w-md w-full p-6 animate-fade-in my-auto space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -806,7 +661,6 @@
         </button>
       </div>
 
-      <!-- Step 1: Recovery Key Verification -->
       <div id="reset-step-key" class="space-y-1.5">
         <label for="reset-recovery-key-input" class="block text-xs font-medium text-ink">
           1. Enter your <strong>latest</strong> 24-Character Recovery Key *
@@ -815,7 +669,6 @@
         <p id="reset-key-status" class="text-[11px] text-inkMuted">Only the most recently generated Recovery Key is accepted. Older keys are invalid.</p>
       </div>
 
-      <!-- Step 2: Exact Confirmation Phrase -->
       <div class="space-y-1.5">
         <label for="reset-phrase-input" class="block text-xs font-medium text-ink">
           2. Type <span class="font-mono font-semibold text-red-600 select-all">DELETE ALL DATA</span> to confirm *
@@ -823,7 +676,6 @@
         <input id="reset-phrase-input" type="text" placeholder="DELETE ALL DATA" autocomplete="off" spellcheck="false" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-borderSubtle font-mono text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition" />
       </div>
 
-      <!-- Safety Notice: Auto Emergency Backup -->
       <div class="p-3 rounded-xl bg-slate-50 border border-borderSubtle flex items-start gap-2.5">
         <svg class="w-4 h-4 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
         <p class="text-[11px] text-inkMuted leading-relaxed">
@@ -831,7 +683,6 @@
         </p>
       </div>
 
-      <!-- Step 3: 5-Second Countdown & Final Wipe Button -->
       <div class="pt-1 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeHardenedResetModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-inkMuted hover:text-ink bg-slate-100 hover:bg-slate-200/70 transition">Cancel</button>
         <button type="button" id="confirm-wipe-vault-btn" disabled class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-white bg-red-600 disabled:bg-slate-200 disabled:text-slate-400 hover:bg-red-700 shadow-subtle transition">
@@ -841,18 +692,10 @@
     </div>
   </div>
 
-  <!-- Hidden file input for JSON Backup Restore -->
   <input id="import-backup-input" type="file" accept=".json,application/json" class="hidden" />
 
-  <!-- =========================================================
-       APPLICATION JAVASCRIPT (Crypto, IndexedDB, PWA, UI)
-  ========================================================== -->
   <script>
-    /**
-     * ============================================================================
-     * 1. PWA MANIFEST & APPLE TOUCH ICON INJECTION (CipherPad Branded)
-     * ============================================================================
-     */
+    // PWA Manifest & Install Prompt Setup
     (function setupPWA() {
       const svgIcon = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -875,13 +718,11 @@
         </svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon.trim());
 
-      // Apple touch icon
       const appleLink = document.createElement('link');
       appleLink.rel = 'apple-touch-icon';
       appleLink.href = iconUrl;
       document.head.appendChild(appleLink);
 
-      // Dynamic Web App Manifest via Blob URL
       const manifest = {
         name: 'CipherPad — Personal Encrypted Vault',
         short_name: 'CipherPad',
@@ -901,7 +742,6 @@
       manifestLink.href = URL.createObjectURL(blob);
       document.head.appendChild(manifestLink);
 
-      // Handle beforeinstallprompt for desktop/Android PWA install button
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         window.deferredInstallPrompt = e;
@@ -913,11 +753,7 @@
       });
     })();
 
-    /**
-     * ============================================================================
-     * 2. WEB CRYPTO ENGINE (PBKDF2 Key Derivation + AES-GCM 256-bit Encryption)
-     * ============================================================================
-     */
+    // Web Crypto Engine (PBKDF2 + AES-GCM 256-bit Encryption & Recovery Key Hashing)
     const VaultCrypto = {
       bufToBase64(buf) {
         const bytes = new Uint8Array(buf);
@@ -999,9 +835,8 @@
         return JSON.parse(dec.decode(plainBuf));
       },
 
-      // Generates a 24-character unambiguous Recovery Key formatted as XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
       generateRecoveryKey() {
-        const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // Excludes 0, O, 1, I, L
+        const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
         const bytes = this.randomBytes(24);
         const blocks = [];
         for (let b = 0; b < 6; b++) {
@@ -1019,11 +854,7 @@
       }
     };
 
-    /**
-     * ============================================================================
-     * 3. INDEXEDDB STORAGE LAYER (CipherPad Local Encrypted Store)
-     * ============================================================================
-     */
+    // IndexedDB Local Storage Layer
     const VaultDB = {
       dbName: 'CipherPadEncryptedDB',
       dbVersion: 1,
@@ -1106,20 +937,16 @@
       }
     };
 
-    /**
-     * ============================================================================
-     * 4. APPLICATION STATE & CONTROLLER
-     * ============================================================================
-     */
+    // Global Application State
     const State = {
       isSetupMode: false,
-      authMode: 'pin', // 'pin' | 'passphrase'
+      authMode: 'pin',
       pinBuffer: '',
       setupFirstPin: '',
       cryptoKey: null,
       authMeta: null,
 
-      activeTab: 'notes', // 'notes' | 'passwords' | 'photos'
+      activeTab: 'notes',
       searchQuery: '',
       selectedNoteTag: 'All',
       selectedPwCategory: 'All',
@@ -1140,11 +967,7 @@
       autoLockTimer: null
     };
 
-    /**
-     * ============================================================================
-     * 5. UI HELPERS (Toast, Custom Confirm, Formatting)
-     * ============================================================================
-     */
+    // UI Helpers (Toasts, Confirm Dialog, Clipboard, Formatting)
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1242,11 +1065,7 @@
       return Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 9);
     }
 
-    /**
-     * ============================================================================
-     * 6. LOCK SCREEN & AUTHENTICATION FLOW
-     * ============================================================================
-     */
+    // Master PIN / Passphrase Authentication & Latest-Key-Only Recovery Setup
     async function initAuthScreen() {
       const authMeta = await VaultDB.getMeta('auth');
       State.authMeta = authMeta;
@@ -1373,7 +1192,6 @@
         const salt = VaultCrypto.bufToBase64(VaultCrypto.randomBytes(16));
         const verifier = await VaultCrypto.hashSecret(secret, salt);
         const key = await VaultCrypto.deriveKey(secret, salt);
-        // Generate 24-character Recovery Key & store only its salted SHA-256 hash + active key version ID
         const recoveryKey = VaultCrypto.generateRecoveryKey();
         const recoveryKeyId = generateId();
         const recoveryKeyHash = await VaultCrypto.hashSecret(
@@ -1502,7 +1320,782 @@
     }
 
     async function attemptUnlockVault(secret) {
-// ... existing code ... -->
+      try {
+        const authMeta = await VaultDB.getMeta('auth');
+        if (!authMeta) return;
+
+        const candidateHash = await VaultCrypto.hashSecret(secret, authMeta.salt);
+        if (candidateHash !== authMeta.verifier) {
+          if (State.authMode === 'pin') {
+            triggerPinShake('Incorrect PIN');
+          } else {
+            showToast('Incorrect passphrase', 'error');
+          }
+          return;
+        }
+
+        const key = await VaultCrypto.deriveKey(secret, authMeta.salt);
+        State.authMeta = authMeta;
+        State.cryptoKey = key;
+
+        await loadAndDecryptAllVaultData();
+        enterUnlockedApp();
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to unlock vault', 'error');
+      }
+    }
+
+    async function loadAndDecryptAllVaultData() {
+      const records = await VaultDB.getAllEncryptedItems();
+      const notes = [];
+      const passwords = [];
+      const photos = [];
+
+      for (const rec of records) {
+        try {
+          const plain = await VaultCrypto.decryptObject(State.cryptoKey, rec.payload);
+          if (rec.type === 'note') notes.push(plain);
+          else if (rec.type === 'password') passwords.push(plain);
+          else if (rec.type === 'photo') photos.push(plain);
+        } catch (err) {
+          console.warn('Skipping undecryptable record:', rec.id);
+        }
+      }
+
+      State.notes = notes;
+      State.passwords = passwords;
+      State.photos = photos;
+    }
+
+    function enterUnlockedApp() {
+      State.pinBuffer = '';
+      State.setupFirstPin = '';
+      document.getElementById('passphrase-input').value = '';
+      document.getElementById('passphrase-confirm-input').value = '';
+
+      document.getElementById('lock-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      switchTab(State.activeTab);
+      updateSectionCounts();
+      resetAutoLockTimer();
+    }
+
+    function lockVault() {
+      State.cryptoKey = null;
+      State.notes = [];
+      State.passwords = [];
+      State.photos = [];
+      State.pinBuffer = '';
+      State.setupFirstPin = '';
+
+      closeNoteModal();
+      closePasswordModal();
+      closeLightbox();
+      closeSettingsModal();
+      closeHardenedResetModal();
+
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('lock-screen').classList.remove('hidden');
+      initAuthScreen();
+      showToast('CipherPad locked');
+    }
+
+    function resetAutoLockTimer() {
+      if (State.autoLockTimer) clearTimeout(State.autoLockTimer);
+      if (!State.cryptoKey || State.autoLockMinutes <= 0) return;
+
+      State.autoLockTimer = setTimeout(() => {
+        if (State.cryptoKey) {
+          lockVault();
+          showToast('Locked due to inactivity');
+        }
+      }, State.autoLockMinutes * 60 * 1000);
+    }
+
+    // Navigation & Tab Switching
+    function switchTab(tabName) {
+      State.activeTab = tabName;
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-accent transition'
+          : 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkMuted hover:text-ink hover:bg-slate-100/80 transition';
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'mobile-nav-item flex flex-col items-center justify-center gap-1 text-xs font-semibold text-accent transition'
+          : 'mobile-nav-item flex flex-col items-center justify-center gap-1 text-xs font-medium text-inkMuted hover:text-ink transition';
+      });
+
+      document.getElementById('view-notes').classList.toggle('hidden', tabName !== 'notes');
+      document.getElementById('view-passwords').classList.toggle('hidden', tabName !== 'passwords');
+      document.getElementById('view-photos').classList.toggle('hidden', tabName !== 'photos');
+
+      const headerTitle = document.getElementById('header-section-title');
+      const addLabel = document.getElementById('primary-add-label');
+
+      if (tabName === 'notes') {
+        headerTitle.textContent = 'Secure Notes';
+        addLabel.textContent = 'New Note';
+        renderNotes();
+      } else if (tabName === 'passwords') {
+        headerTitle.textContent = 'Passwords';
+        addLabel.textContent = 'Add Login';
+        renderPasswords();
+      } else if (tabName === 'photos') {
+        headerTitle.textContent = 'Private Photos';
+        addLabel.textContent = 'Upload';
+        renderPhotos();
+      }
+    }
+
+    function updateSectionCounts() {
+      document.getElementById('count-notes-desktop').textContent = State.notes.length;
+      document.getElementById('count-passwords-desktop').textContent = State.passwords.length;
+      document.getElementById('count-photos-desktop').textContent = State.photos.length;
+    }
+
+    // Secure Notes CRUD & Rendering
+    function renderNotes() {
+      const tagBar = document.getElementById('notes-tag-bar');
+      const grid = document.getElementById('notes-grid');
+      const emptyEl = document.getElementById('notes-empty');
+
+      const tagSet = new Set(['All']);
+      State.notes.forEach((n) => (n.tags || []).forEach((t) => tagSet.add(t)));
+      if (!tagSet.has(State.selectedNoteTag)) State.selectedNoteTag = 'All';
+
+      tagBar.innerHTML = Array.from(tagSet)
+        .map((tag) => {
+          const active = tag === State.selectedNoteTag;
+          return `<button type="button" onclick="selectNoteTag('${escapeHtml(tag)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${
+            active
+              ? 'bg-ink text-white shadow-subtle'
+              : 'bg-surface border border-borderSubtle text-inkMuted hover:text-ink'
+          }">${escapeHtml(tag)}</button>`;
+        })
+        .join('');
+
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = State.notes
+        .filter((n) => {
+          const matchesTag = State.selectedNoteTag === 'All' || (n.tags || []).includes(State.selectedNoteTag);
+          const matchesQuery =
+            !q ||
+            n.title.toLowerCase().includes(q) ||
+            n.content.toLowerCase().includes(q) ||
+            (n.tags || []).some((t) => t.toLowerCase().includes(q));
+          return matchesTag && matchesQuery;
+        })
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updatedAt - a.updatedAt);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      emptyEl.classList.remove('flex');
+
+      grid.innerHTML = filtered
+        .map((note) => {
+          const tagsHtml = (note.tags || [])
+            .slice(0, 3)
+            .map((t) => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-inkMuted text-[11px] font-medium">#${escapeHtml(t)}</span>`)
+            .join('');
+
+          return `
+            <article onclick="openNoteModal('${note.id}')" class="group bg-surface border border-borderSubtle hover:border-indigo-300 rounded-2xl p-5 shadow-subtle hover:shadow-card transition cursor-pointer flex flex-col justify-between min-h-[168px]">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-semibold text-sm text-ink group-hover:text-accent transition line-clamp-1">${escapeHtml(note.title)}</h3>
+                  ${note.pinned ? `<span class="text-accent shrink-0" title="Pinned"><svg class="w-4 h-4 fill-indigo-100" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg></span>` : ''}
+                </div>
+                <p class="text-xs text-inkMuted mt-2 line-clamp-4 leading-relaxed whitespace-pre-line">${escapeHtml(note.content)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">${tagsHtml}</div>
+                <span class="text-[11px] text-slate-400 shrink-0">${formatDate(note.updatedAt)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function selectNoteTag(tag) {
+      State.selectedNoteTag = tag;
+      renderNotes();
+    }
+
+    function openNoteModal(noteId = null) {
+      const modal = document.getElementById('note-modal');
+      const heading = document.getElementById('note-modal-heading');
+      const idInput = document.getElementById('note-id-input');
+      const titleInput = document.getElementById('note-title-input');
+      const tagsInput = document.getElementById('note-tags-input');
+      const contentInput = document.getElementById('note-content-input');
+      const deleteBtn = document.getElementById('note-delete-btn');
+
+      if (noteId) {
+        const note = State.notes.find((n) => n.id === noteId);
+        if (!note) return;
+        heading.textContent = 'Edit Secure Note';
+        idInput.value = note.id;
+        titleInput.value = note.title;
+        tagsInput.value = (note.tags || []).join(', ');
+        contentInput.value = note.content;
+        State.editingNotePinned = !!note.pinned;
+        deleteBtn.classList.remove('hidden');
+        deleteBtn.onclick = () => deleteNoteById(note.id);
+      } else {
+        heading.textContent = 'New Secure Note';
+        idInput.value = '';
+        titleInput.value = '';
+        tagsInput.value = '';
+        contentInput.value = '';
+        State.editingNotePinned = false;
+        deleteBtn.classList.add('hidden');
+        deleteBtn.onclick = null;
+      }
+
+      updateNotePinIcon();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => titleInput.focus(), 50);
+    }
+
+    function closeNoteModal() {
+      const modal = document.getElementById('note-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateNotePinIcon() {
+      const btn = document.getElementById('note-pin-toggle');
+      btn.className = State.editingNotePinned
+        ? 'p-1.5 rounded-lg text-accent bg-indigo-50 transition'
+        : 'p-1.5 rounded-lg text-inkMuted hover:text-accent hover:bg-indigo-50 transition';
+    }
+
+    async function saveNoteForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('note-id-input').value || generateId();
+      const title = document.getElementById('note-title-input').value.trim();
+      const content = document.getElementById('note-content-input').value.trim();
+      const tags = document.getElementById('note-tags-input').value
+        .split(',')
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean);
+
+      if (!title || !content) return;
+
+      const existing = State.notes.find((n) => n.id === id);
+      const noteObj = {
+        id,
+        title,
+        content,
+        tags: Array.from(new Set(tags)),
+        pinned: State.editingNotePinned,
+        createdAt: existing ? existing.createdAt : Date.now(),
+        updatedAt: Date.now()
+      };
+
+      const payload = await VaultCrypto.encryptObject(State.cryptoKey, noteObj);
+      await VaultDB.putItem({ id, type: 'note', updatedAt: noteObj.updatedAt, payload });
+
+      if (existing) {
+        const idx = State.notes.findIndex((n) => n.id === id);
+        State.notes[idx] = noteObj;
+      } else {
+        State.notes.unshift(noteObj);
+      }
+
+      closeNoteModal();
+      updateSectionCounts();
+      renderNotes();
+      showToast('Note encrypted & saved', 'success');
+    }
+
+    async function deleteNoteById(id) {
+      const ok = await customConfirm({
+        title: 'Delete Secure Note?',
+        message: 'This encrypted note will be permanently removed from your local device.'
+      });
+      if (!ok) return;
+
+      await VaultDB.deleteItem(id);
+      State.notes = State.notes.filter((n) => n.id !== id);
+      closeNoteModal();
+      updateSectionCounts();
+      renderNotes();
+      showToast('Note deleted');
+    }
+
+    // Password Manager CRUD, Generator & Rendering
+    function renderPasswords() {
+      const catBar = document.getElementById('passwords-category-bar');
+      const listEl = document.getElementById('passwords-list');
+      const emptyEl = document.getElementById('passwords-empty');
+
+      const categories = ['All', 'Personal', 'Finance', 'Work', 'Social', 'Developer'];
+      catBar.innerHTML = categories
+        .map((cat) => {
+          const active = cat === State.selectedPwCategory;
+          return `<button type="button" onclick="selectPwCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${
+            active
+              ? 'bg-ink text-white shadow-subtle'
+              : 'bg-surface border border-borderSubtle text-inkMuted hover:text-ink'
+          }">${cat}</button>`;
+        })
+        .join('');
+
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = State.passwords
+        .filter((p) => {
+          const matchesCat = State.selectedPwCategory === 'All' || p.category === State.selectedPwCategory;
+          const matchesQuery =
+            !q ||
+            p.service.toLowerCase().includes(q) ||
+            p.username.toLowerCase().includes(q) ||
+            (p.url || '').toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        })
+        .sort((a, b) => a.service.localeCompare(b.service));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      emptyEl.classList.remove('flex');
+
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const initial = (item.service[0] || '?').toUpperCase();
+          return `
+            <div class="bg-surface border border-borderSubtle hover:border-indigo-300 rounded-2xl p-4 sm:p-5 shadow-subtle transition flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-semibold text-sm flex items-center justify-center shrink-0">
+                    ${escapeHtml(initial)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-semibold text-sm text-ink truncate">${escapeHtml(item.service)}</h3>
+                      <span class="px-2 py-0.5 rounded-md bg-slate-100 text-inkMuted text-[10px] font-medium">${escapeHtml(item.category || 'Personal')}</span>
+                    </div>
+                    <p class="text-xs text-inkMuted truncate mt-0.5">${escapeHtml(item.username)}</p>
+                  </div>
+                </div>
+                <button type="button" onclick="openPasswordModal('${item.id}')" class="p-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-slate-100 transition" title="Edit Credential">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-borderSubtle">
+                <span id="pw-mask-${item.id}" data-revealed="false" class="font-mono text-xs text-ink truncate select-all">••••••••••••</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="toggleRevealPassword('${item.id}')" class="p-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-white transition" title="Show/Hide Password">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </button>
+                  <button type="button" onclick="copyCredentialField('${item.id}', 'username')" class="px-2 py-1 rounded-lg text-[11px] font-medium text-inkMuted hover:text-ink hover:bg-white transition" title="Copy Username">User</button>
+                  <button type="button" onclick="copyCredentialField('${item.id}', 'password')" class="px-2 py-1 rounded-lg text-[11px] font-medium text-accent hover:bg-indigo-50 transition" title="Copy Password">Copy</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function selectPwCategory(cat) {
+      State.selectedPwCategory = cat;
+      renderPasswords();
+    }
+
+    function toggleRevealPassword(id) {
+      const item = State.passwords.find((p) => p.id === id);
+      const maskEl = document.getElementById(`pw-mask-${id}`);
+      if (!item || !maskEl) return;
+
+      const isRevealed = maskEl.dataset.revealed === 'true';
+      if (isRevealed) {
+        maskEl.textContent = '••••••••••••';
+        maskEl.dataset.revealed = 'false';
+      } else {
+        maskEl.textContent = item.password;
+        maskEl.dataset.revealed = 'true';
+      }
+    }
+
+    function copyCredentialField(id, field) {
+      const item = State.passwords.find((p) => p.id === id);
+      if (!item) return;
+      if (field === 'username') {
+        copyTextToClipboard(item.username, 'Username');
+      } else {
+        copyTextToClipboard(item.password, 'Password');
+      }
+    }
+
+    function openPasswordModal(pwId = null) {
+      const modal = document.getElementById('password-modal');
+      const heading = document.getElementById('password-modal-heading');
+      const idInput = document.getElementById('pw-id-input');
+      const serviceInput = document.getElementById('pw-service-input');
+      const catInput = document.getElementById('pw-category-input');
+      const urlInput = document.getElementById('pw-url-input');
+      const userInput = document.getElementById('pw-username-input');
+      const secretInput = document.getElementById('pw-secret-input');
+      const notesInput = document.getElementById('pw-notes-input');
+      const deleteBtn = document.getElementById('pw-delete-btn');
+      document.getElementById('pw-generator-panel').classList.add('hidden');
+
+      if (pwId) {
+        const item = State.passwords.find((p) => p.id === pwId);
+        if (!item) return;
+        heading.textContent = 'Edit Credential';
+        idInput.value = item.id;
+        serviceInput.value = item.service;
+        catInput.value = item.category || 'Personal';
+        urlInput.value = item.url || '';
+        userInput.value = item.username;
+        secretInput.value = item.password;
+        notesInput.value = item.notes || '';
+        deleteBtn.classList.remove('hidden');
+        deleteBtn.onclick = () => deletePasswordById(item.id);
+      } else {
+        heading.textContent = 'Add Credential';
+        idInput.value = '';
+        serviceInput.value = '';
+        catInput.value = 'Personal';
+        urlInput.value = '';
+        userInput.value = '';
+        secretInput.value = '';
+        notesInput.value = '';
+        deleteBtn.classList.add('hidden');
+        deleteBtn.onclick = null;
+      }
+
+      updatePasswordStrengthUI(secretInput.value);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => serviceInput.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('password-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function generateStrongPassword() {
+      const length = parseInt(document.getElementById('gen-length-slider').value, 10) || 18;
+      const useUpper = document.getElementById('gen-upper').checked;
+      const useNumbers = document.getElementById('gen-numbers').checked;
+      const useSymbols = document.getElementById('gen-symbols').checked;
+
+      let charset = 'abcdefghijklmnopqrstuvwxyz';
+      if (useUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (useNumbers) charset += '0123456789';
+      if (useSymbols) charset += '!@#$%^&*()-_=+[]{}|;:,.<>?';
+
+      const randomVals = VaultCrypto.randomBytes(length);
+      let result = '';
+      for (let i = 0; i < length; i++) {
+        result += charset[randomVals[i] % charset.length];
+      }
+
+      const secretInput = document.getElementById('pw-secret-input');
+      secretInput.value = result;
+      updatePasswordStrengthUI(result);
+    }
+
+    function updatePasswordStrengthUI(pw) {
+      const bar = document.getElementById('pw-strength-bar');
+      const label = document.getElementById('pw-strength-label');
+      if (!pw) {
+        bar.style.width = '0%';
+        bar.className = 'h-full w-0 bg-slate-300 transition-all duration-300';
+        label.textContent = 'Empty';
+        return;
+      }
+
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (pw.length >= 14) score++;
+      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+      if (score <= 2) {
+        bar.style.width = '33%';
+        bar.className = 'h-full bg-red-500 transition-all duration-300';
+        label.textContent = 'Weak';
+      } else if (score <= 4) {
+        bar.style.width = '68%';
+        bar.className = 'h-full bg-amber-500 transition-all duration-300';
+        label.textContent = 'Good';
+      } else {
+        bar.style.width = '100%';
+        bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+        label.textContent = 'Strong';
+      }
+    }
+
+    async function savePasswordForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('pw-id-input').value || generateId();
+      const service = document.getElementById('pw-service-input').value.trim();
+      const category = document.getElementById('pw-category-input').value;
+      const url = document.getElementById('pw-url-input').value.trim();
+      const username = document.getElementById('pw-username-input').value.trim();
+      const password = document.getElementById('pw-secret-input').value;
+      const notes = document.getElementById('pw-notes-input').value.trim();
+
+      if (!service || !username || !password) return;
+
+      const existing = State.passwords.find((p) => p.id === id);
+      const pwObj = {
+        id,
+        service,
+        category,
+        url,
+        username,
+        password,
+        notes,
+        updatedAt: Date.now()
+      };
+
+      const payload = await VaultCrypto.encryptObject(State.cryptoKey, pwObj);
+      await VaultDB.putItem({ id, type: 'password', updatedAt: pwObj.updatedAt, payload });
+
+      if (existing) {
+        const idx = State.passwords.findIndex((p) => p.id === id);
+        State.passwords[idx] = pwObj;
+      } else {
+        State.passwords.unshift(pwObj);
+      }
+
+      closePasswordModal();
+      updateSectionCounts();
+      renderPasswords();
+      showToast('Credential encrypted & saved', 'success');
+    }
+
+    async function deletePasswordById(id) {
+      const ok = await customConfirm({
+        title: 'Delete Saved Login?',
+        message: 'This credential will be permanently erased from your local device.'
+      });
+      if (!ok) return;
+
+      await VaultDB.deleteItem(id);
+      State.passwords = State.passwords.filter((p) => p.id !== id);
+      closePasswordModal();
+      updateSectionCounts();
+      renderPasswords();
+      showToast('Credential deleted');
+    }
+
+    // Private Photos Encryption, Gallery & Fullscreen Lightbox
+    async function handlePhotoFilesUpload(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (files.length === 0) {
+        showToast('Please select valid image files', 'error');
+        return;
+      }
+
+      showToast(`Encrypting ${files.length} photo${files.length > 1 ? 's' : ''}...`);
+
+      for (const file of files) {
+        try {
+          const { dataUrl, thumbUrl } = await processImageForVault(file);
+          const id = generateId();
+          const photoObj = {
+            id,
+            name: file.name,
+            size: file.size,
+            mimeType: file.type,
+            dataUrl,
+            thumbUrl,
+            createdAt: Date.now()
+          };
+
+          const payload = await VaultCrypto.encryptObject(State.cryptoKey, photoObj);
+          await VaultDB.putItem({ id, type: 'photo', updatedAt: photoObj.createdAt, payload });
+          State.photos.unshift(photoObj);
+        } catch (err) {
+          console.error('Photo encryption error:', err);
+          showToast(`Failed to encrypt ${file.name}`, 'error');
+        }
+      }
+
+      updateSectionCounts();
+      renderPhotos();
+      showToast('Private photos encrypted in vault', 'success');
+    }
+
+    function processImageForVault(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const fullDataUrl = e.target.result;
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 420;
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxDim) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else if (h >= w && h > maxDim) {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const thumbUrl = canvas.toDataURL('image/jpeg', 0.78);
+            resolve({ dataUrl: fullDataUrl, thumbUrl });
+          };
+          img.onerror = () => resolve({ dataUrl: fullDataUrl, thumbUrl: fullDataUrl });
+          img.src = fullDataUrl;
+        };
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotos() {
+      const grid = document.getElementById('photos-grid');
+      const emptyEl = document.getElementById('photos-empty');
+
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = State.photos
+        .filter((p) => !q || p.name.toLowerCase().includes(q))
+        .sort((a, b) => b.createdAt - a.createdAt);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      emptyEl.classList.remove('flex');
+
+      grid.innerHTML = filtered
+        .map(
+          (photo) => `
+          <div onclick="openLightbox('${photo.id}')" class="group relative aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-borderSubtle shadow-subtle cursor-pointer">
+            <img src="${photo.thumbUrl || photo.dataUrl}" alt="${escapeHtml(photo.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <p class="text-[11px] font-medium text-white truncate">${escapeHtml(photo.name)}</p>
+              <p class="text-[10px] text-slate-300">${formatBytes(photo.size)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openLightbox(photoId) {
+      const photo = State.photos.find((p) => p.id === photoId);
+      if (!photo) return;
+
+      State.activeLightboxPhotoId = photoId;
+      State.lightboxZoomed = false;
+
+      const lb = document.getElementById('photo-lightbox');
+      const img = document.getElementById('lightbox-img');
+      document.getElementById('lightbox-title').textContent = photo.name;
+      document.getElementById('lightbox-meta').textContent = `${formatBytes(photo.size)} • ${formatDate(photo.createdAt)}`;
+
+      img.src = photo.dataUrl;
+      img.style.transform = 'scale(1)';
+
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.getElementById('lightbox-img').src = '';
+      State.activeLightboxPhotoId = null;
+    }
+
+    function toggleLightboxZoom() {
+      const img = document.getElementById('lightbox-img');
+      State.lightboxZoomed = !State.lightboxZoomed;
+      img.style.transform = State.lightboxZoomed ? 'scale(1.75)' : 'scale(1)';
+    }
+
+    function downloadActivePhoto() {
+      const photo = State.photos.find((p) => p.id === State.activeLightboxPhotoId);
+      if (!photo) return;
+      const a = document.createElement('a');
+      a.href = photo.dataUrl;
+      a.download = photo.name || 'cipherpad-photo.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function deleteActivePhoto() {
+      const id = State.activeLightboxPhotoId;
+      if (!id) return;
+
+      const ok = await customConfirm({
+        title: 'Delete Private Photo?',
+        message: 'This encrypted image will be permanently erased from your vault.'
+      });
+      if (!ok) return;
+
+      await VaultDB.deleteItem(id);
+      State.photos = State.photos.filter((p) => p.id !== id);
+      closeLightbox();
+      updateSectionCounts();
+      renderPhotos();
+      showToast('Photo permanently deleted');
+    }
+
+    // Encrypted Vault Export, Restore & Hardened Reset
+    function openSettingsModal() {
+      document.getElementById('settings-verify-key-input').value = '';
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function formatRecoveryKeyInput(raw) {
+      const clean = VaultCrypto.normalizeRecoveryKey(raw).slice(0, 24);
+      const chunks = clean.match(/.{1,4}/g) || [];
+      return chunks.join('-');
+    }
+
     function openHardenedResetModal(fromLockScreen = false) {
       const modal = document.getElementById('hardened-reset-modal');
       const titleEl = document.getElementById('reset-modal-title');
@@ -1517,7 +2110,60 @@
       statusEl.className = 'text-[11px] text-inkMuted';
 
       if (State.resetCountdownTimer) clearInterval(State.resetCountdownTimer);
-// ... existing code ... -->
+      State.resetCountdownRemaining = 5;
+      updateHardenedResetButtonState();
+
+      State.resetCountdownTimer = setInterval(() => {
+        State.resetCountdownRemaining = Math.max(0, State.resetCountdownRemaining - 1);
+        updateHardenedResetButtonState();
+        if (State.resetCountdownRemaining === 0) {
+          clearInterval(State.resetCountdownTimer);
+          State.resetCountdownTimer = null;
+        }
+      }, 1000);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => keyInput.focus(), 50);
+    }
+
+    function closeHardenedResetModal() {
+      if (State.resetCountdownTimer) {
+        clearInterval(State.resetCountdownTimer);
+        State.resetCountdownTimer = null;
+      }
+      const modal = document.getElementById('hardened-reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateHardenedResetButtonState() {
+      const wipeBtn = document.getElementById('confirm-wipe-vault-btn');
+      const keyVal = VaultCrypto.normalizeRecoveryKey(document.getElementById('reset-recovery-key-input').value);
+      const phraseVal = document.getElementById('reset-phrase-input').value.trim();
+
+      if (State.resetCountdownRemaining > 0) {
+        wipeBtn.disabled = true;
+        wipeBtn.textContent = `Wait ${State.resetCountdownRemaining}s...`;
+        return;
+      }
+
+      const ready = keyVal.length === 24 && phraseVal === 'DELETE ALL DATA';
+      wipeBtn.disabled = !ready;
+      wipeBtn.textContent = 'Download Backup & Wipe Vault';
+    }
+
+    async function executeHardenedVaultReset() {
+      const keyInput = document.getElementById('reset-recovery-key-input');
+      const phraseInput = document.getElementById('reset-phrase-input');
+      const statusEl = document.getElementById('reset-key-status');
+
+      if (State.resetCountdownRemaining > 0) return;
+      if (phraseInput.value.trim() !== 'DELETE ALL DATA') {
+        showToast('Please type DELETE ALL DATA exactly', 'error');
+        return;
+      }
+
       const validKey = await verifyRecoveryKeyAgainstMeta(keyInput.value);
       if (!validKey) {
         statusEl.textContent = 'Invalid or outdated Recovery Key. Only your latest generated key works.';
@@ -1526,8 +2172,222 @@
         return;
       }
 
-      // 1. Automatic failsafe: download encrypted emergency backup before clearing IndexedDB
-// ... existing code ... -->
+      // Automatic failsafe backup download prior to wiping IndexedDB
+      try {
+        const authMeta = await VaultDB.getMeta('auth');
+        const items = await VaultDB.getAllEncryptedItems();
+        if (authMeta) {
+          const emergencyPayload = {
+            app: 'CipherPad',
+            type: 'emergency-auto-backup',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            auth: authMeta,
+            items
+          };
+          const blob = new Blob([JSON.stringify(emergencyPayload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `cipherpad-emergency-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+      } catch (err) {
+        console.warn('Emergency backup download skipped:', err);
+      }
+
+      await VaultDB.clearAll();
+      State.cryptoKey = null;
+      State.authMeta = null;
+      State.notes = [];
+      State.passwords = [];
+      State.photos = [];
+
+      closeHardenedResetModal();
+      closeSettingsModal();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('lock-screen').classList.remove('hidden');
+      await initAuthScreen();
+      showToast('Emergency backup saved & CipherPad reset', 'success');
+    }
+
+    async function exportEncryptedVaultBackup() {
+      try {
+        const authMeta = await VaultDB.getMeta('auth');
+        const items = await VaultDB.getAllEncryptedItems();
+        const backupPayload = {
+          app: 'CipherPad',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          auth: authMeta,
+          items
+        };
+
+        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cipherpad-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('Encrypted backup downloaded', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to export backup', 'error');
+      }
+    }
+
+    async function importEncryptedVaultBackup(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !parsed.auth || !Array.isArray(parsed.items)) {
+          showToast('Invalid CipherPad backup file', 'error');
+          return;
+        }
+
+        const confirmed = await customConfirm({
+          title: 'Restore Encrypted Backup?',
+          message: `This will replace current local data with ${parsed.items.length} encrypted items from the backup file. You will unlock it using that backup's Master PIN/Passphrase.`,
+          confirmText: 'Restore Backup',
+          danger: false
+        });
+        if (!confirmed) return;
+
+        await VaultDB.clearAll();
+        await VaultDB.setMeta('auth', parsed.auth);
+        for (const rec of parsed.items) {
+          await VaultDB.putItem(rec);
+        }
+
+        closeSettingsModal();
+        lockVault();
+        showToast('Backup restored! Unlock with your Master PIN.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Corrupt or unreadable backup file', 'error');
+      }
+    }
+
+    // Application Initialization & Event Wiring
+    window.addEventListener('DOMContentLoaded', async () => {
+      await VaultDB.init();
+      await initAuthScreen();
+
+      document.getElementById('mode-pin-btn').addEventListener('click', () => setAuthMode('pin'));
+      document.getElementById('mode-pass-btn').addEventListener('click', () => setAuthMode('passphrase'));
+
+      document.querySelectorAll('.pin-key').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (State.pinBuffer.length < 6) {
+            State.pinBuffer += btn.dataset.digit;
+            renderPinDots();
+            if (!State.isSetupMode && State.pinBuffer.length === 6) {
+              handlePinSubmit();
+            }
+          }
+        });
+      });
+
+      document.getElementById('pin-backspace-btn').addEventListener('click', () => {
+        State.pinBuffer = State.pinBuffer.slice(0, -1);
+        renderPinDots();
+      });
+
+      document.getElementById('pin-submit-btn').addEventListener('click', handlePinSubmit);
+
+      document.getElementById('toggle-passphrase-vis').addEventListener('click', () => {
+        const inp = document.getElementById('passphrase-input');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('passphrase-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pass = document.getElementById('passphrase-input').value;
+        if (pass.length < 4) {
+          showToast('Passphrase must be at least 4 characters', 'error');
+          return;
+        }
+        if (State.isSetupMode) {
+          const confirmPass = document.getElementById('passphrase-confirm-input').value;
+          if (pass !== confirmPass) {
+            showToast('Passphrases do not match', 'error');
+            return;
+          }
+          await createNewVault(pass, 'passphrase');
+        } else {
+          await attemptUnlockVault(pass);
+        }
+      });
+
+      document.getElementById('setup-copy-key-btn').addEventListener('click', () => {
+        if (State.pendingRecoveryKey) {
+          copyTextToClipboard(State.pendingRecoveryKey, 'Recovery Key');
+        }
+      });
+      document.getElementById('setup-download-key-btn').addEventListener('click', () => {
+        if (State.pendingRecoveryKey) {
+          downloadRecoveryKeyTxt(State.pendingRecoveryKey);
+        }
+      });
+      document.getElementById('setup-recovery-confirm-chk').addEventListener('change', (e) => {
+        document.getElementById('setup-continue-vault-btn').disabled = !e.target.checked;
+      });
+      document.getElementById('setup-continue-vault-btn').addEventListener('click', closeRecoverySetupModal);
+
+      document.getElementById('restore-from-lock-btn').addEventListener('click', () => {
+        document.getElementById('import-backup-input').click();
+      });
+      document.getElementById('emergency-recovery-btn').addEventListener('click', () => {
+        openHardenedResetModal(true);
+      });
+
+      document.querySelectorAll('.nav-item, .mobile-nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('primary-add-btn').addEventListener('click', () => {
+        if (State.activeTab === 'notes') openNoteModal();
+        else if (State.activeTab === 'passwords') openPasswordModal();
+        else if (State.activeTab === 'photos') document.getElementById('photo-upload-input').click();
+      });
+
+      document.getElementById('desktop-lock-btn').addEventListener('click', lockVault);
+      document.getElementById('top-lock-btn').addEventListener('click', lockVault);
+
+      document.getElementById('desktop-settings-btn').addEventListener('click', openSettingsModal);
+      document.getElementById('mobile-settings-btn').addEventListener('click', openSettingsModal);
+      document.getElementById('export-vault-btn').addEventListener('click', exportEncryptedVaultBackup);
+      document.getElementById('import-vault-btn').addEventListener('click', () => {
+        document.getElementById('import-backup-input').click();
+      });
+      document.getElementById('import-backup-input').addEventListener('change', (e) => {
+        importEncryptedVaultBackup(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      const settingsVerifyInput = document.getElementById('settings-verify-key-input');
+      settingsVerifyInput.addEventListener('input', (e) => {
+        e.target.value = formatRecoveryKeyInput(e.target.value);
+      });
+      document.getElementById('settings-verify-key-btn').addEventListener('click', async () => {
+        const ok = await verifyRecoveryKeyAgainstMeta(settingsVerifyInput.value);
+        if (ok) {
+          showToast('Recovery Key verified! Matches your active vault key.', 'success');
+        } else {
+          showToast('Recovery Key does not match your latest active key.', 'error');
+        }
+      });
+      document.getElementById('settings-rotate-key-btn').addEventListener('click', rotateRecoveryKeyInSettings);
+      document.getElementById('settings-open-reset-btn').addEventListener('click', () => openHardenedResetModal(false));
+
       const resetKeyInput = document.getElementById('reset-recovery-key-input');
       resetKeyInput.addEventListener('input', (e) => {
         e.target.value = formatRecoveryKeyInput(e.target.value);
@@ -1539,7 +2399,6 @@
       document.getElementById('reset-phrase-input').addEventListener('input', updateHardenedResetButtonState);
       document.getElementById('confirm-wipe-vault-btn').addEventListener('click', executeHardenedVaultReset);
 
-      // Auto-lock timer selector & activity listeners
       document.getElementById('autolock-select').addEventListener('change', (e) => {
         State.autoLockMinutes = parseInt(e.target.value, 10);
         resetAutoLockTimer();
@@ -1553,7 +2412,6 @@
         window.addEventListener(evt, resetAutoLockTimer, { passive: true });
       });
 
-      // Search Inputs (Desktop & Mobile synced)
       const handleSearchInput = (e) => {
         State.searchQuery = e.target.value;
         document.getElementById('global-search-input').value = State.searchQuery;
@@ -1565,7 +2423,6 @@
       document.getElementById('global-search-input').addEventListener('input', handleSearchInput);
       document.getElementById('mobile-search-input').addEventListener('input', handleSearchInput);
 
-      // Note Modal Events
       document.getElementById('note-pin-toggle').addEventListener('click', () => {
         State.editingNotePinned = !State.editingNotePinned;
         updateNotePinIcon();
@@ -1576,7 +2433,6 @@
       });
       document.getElementById('note-form').addEventListener('submit', saveNoteForm);
 
-      // Password Modal & Generator Events
       document.getElementById('password-form').addEventListener('submit', savePasswordForm);
       document.getElementById('pw-secret-input').addEventListener('input', (e) => {
         updatePasswordStrengthUI(e.target.value);
@@ -1595,7 +2451,6 @@
         document.getElementById(id).addEventListener('change', generateStrongPassword);
       });
 
-      // Photo Upload & Drag-and-Drop
       const photoInput = document.getElementById('photo-upload-input');
       const dropzone = document.getElementById('photo-dropzone');
       dropzone.addEventListener('click', () => photoInput.click());
@@ -1616,7 +2471,6 @@
         handlePhotoFilesUpload(e.dataTransfer.files);
       });
 
-      // Lightbox Events
       document.getElementById('lightbox-zoom-btn').addEventListener('click', toggleLightboxZoom);
       document.getElementById('lightbox-stage').addEventListener('click', (e) => {
         if (e.target.id === 'lightbox-img') toggleLightboxZoom();
@@ -1624,7 +2478,6 @@
       document.getElementById('lightbox-download-btn').addEventListener('click', downloadActivePhoto);
       document.getElementById('lightbox-delete-btn').addEventListener('click', deleteActivePhoto);
 
-      // PWA Install Prompt Trigger
       document.getElementById('install-pwa-btn').addEventListener('click', async () => {
         if (!window.deferredInstallPrompt) return;
         window.deferredInstallPrompt.prompt();
