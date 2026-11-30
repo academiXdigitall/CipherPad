@@ -1,4 +1,4 @@
-# CipherPad — Personal Encrypted Vault PWA
+# CipherPad - Personal Encrypted Vault PWA
 **CipherPad** is a zero-knowledge, offline-first personal encrypted vault Progressive Web App (PWA) made using JavaScript (along with HTML, Tailwind CSS, IndexedDB, and the Web Crypto API) that lets you securely store notes, passwords, and private photos locally on your device.
 
 ## Features
