@@ -2,7 +2,7 @@
   "id": "./",
   "name": "CipherPad — Personal Encrypted Vault",
   "short_name": "CipherPad",
-  "description": "Offline-first encrypted notes, passwords, and private photos.",
+  "description": "Offline-first encrypted notes, passwords, cards, and private files.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
