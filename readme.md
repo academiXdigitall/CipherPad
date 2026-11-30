@@ -1,0 +1,13 @@
+# CipherPad — Personal Encrypted Vault PWA
+
+## Features
+
+- **Zero-Knowledge Local Encryption:** Uses the native Web Crypto API (`PBKDF2` + `AES-GCM 256-bit`) to encrypt all data client-side before storing it in browser `IndexedDB`.
+- **Master PIN & Passphrase Lock:** Supports a 4–6 digit PIN keypad or alphanumeric passphrase, quick manual lock, and configurable inactivity auto-lock timer.
+- **24-Character Recovery Key Protection:** Generates a downloadable `cipherpad-recovery-key.txt` during setup (`SHA-256` hashed) and invalidates older keys whenever a new key is generated.
+- **Hardened Multi-Step Vault Reset:** Protected on both the lock screen and inside Settings—requires the latest Recovery Key, typing `DELETE ALL DATA`, a 5-second safety countdown, and automatically downloads an emergency `.json` backup before wiping.
+- **Secure Notes:** Create, edit, pin, tag, copy, and search encrypted notes.
+- **Password Manager & Generator:** Store categorized logins with show/hide masking, one-click username/password copy, live strength meter, and a customizable strong password generator.
+- **Private Photo Vault:** Drag-and-drop or batch import photos into encrypted `IndexedDB` storage with thumbnail previews, a zoomable fullscreen lightbox, and one-click export.
+- **Portable Encrypted Backups:** Export and restore your entire encrypted vault via `.json` backup files.
+- **Responsive Progressive Web App (PWA):** Mobile-first responsive layout with custom SVG favicon and standalone home-screen installation support on iOS, Android, and desktop.
