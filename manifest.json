@@ -1,10 +1,10 @@
 {
-  "id": "/cipherpad/",
+  "id": "./",
   "name": "CipherPad — Personal Encrypted Vault",
   "short_name": "CipherPad",
   "description": "Offline-first encrypted notes, passwords, and private photos.",
-  "start_url": "/cipherpad/",
-  "scope": "/cipherpad/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F8FAFC",
   "theme_color": "#F8FAFC",
