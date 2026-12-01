@@ -1,8 +1,11 @@
-const CACHE_NAME = 'cipherpad-offline-v1';
+const CACHE_NAME = 'cipherpad-offline-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './style.css',
+  './tailwind.config.js',
+  './script.js',
   'https://cdn.tailwindcss.com'
 ];
 
